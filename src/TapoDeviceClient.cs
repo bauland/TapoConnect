@@ -79,6 +79,25 @@ namespace TapoConnect
             }
         }
 
+        public virtual Task<DeviceGetLedInfoResult> GetLedInfoAsync(TapoDeviceKey deviceKey)
+        {
+            if (deviceKey == null)
+            {
+                throw new ArgumentNullException(nameof(deviceKey));
+            }
+
+            var client = _deviceClients.FirstOrDefault(c => c.Protocol == deviceKey.DeviceProtocol);
+
+            if (client != null)
+            {
+                return client.GetLedInfoAsync(deviceKey);
+            }
+            else
+            {
+                throw new TapoUnknownDeviceKeyProtocolException($"Uhandled device key protocol: {deviceKey.GetType().FullName}.");
+            }
+        }
+
         public virtual Task<DeviceGetEnergyUsageResult> GetEnergyUsageAsync(TapoDeviceKey deviceKey)
         {
             if (deviceKey == null)

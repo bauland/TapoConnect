@@ -378,6 +378,29 @@ namespace TapoConnect.Protocol
             return response.Result;
         }
 
+        public virtual async Task<DeviceGetLedInfoResult> GetLedInfoAsync(TapoDeviceKey deviceKey)
+        {
+            if (deviceKey == null)
+            {
+                throw new ArgumentNullException(nameof(deviceKey));
+            }
+
+            var protocol = deviceKey.ToProtocol<KlapDeviceKey>();
+
+            var request = new TapoRequest
+            {
+                Method = "get_led_info",
+            };
+
+            var jsonRequest = JsonSerializer.Serialize(request, _jsonSerializerOptions);
+
+            var response = await KlapRequestAsync<DeviceGetLedInfoReponse>(jsonRequest, deviceKey.DeviceIp, deviceKey.SessionCookie, protocol.KlapChiper);
+
+            //response.Result.LedRule = TapoCrypto.Base64Decode(response.Result.LedRule);
+
+            return response.Result;
+        }
+
         protected virtual async Task<TResponse> KlapRequestAsync<TResponse>(
             string deviceRequest,
             string deviceIp,

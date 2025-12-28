@@ -452,5 +452,28 @@ namespace TapoConnect.Protocol
                 }
             }
         }
+
+        public async Task<DeviceGetLedInfoResult> GetLedInfoAsync(TapoDeviceKey deviceKey)
+        {
+            if (deviceKey == null)
+            {
+                throw new ArgumentNullException(nameof(deviceKey));
+            }
+
+            var protocol = deviceKey.ToProtocol<SecurePassThroughDeviceKey>();
+
+            var request = new TapoRequest
+            {
+                Method = "get_led_info",
+            };
+
+            var jsonRequest = JsonSerializer.Serialize(request, _jsonSerializerOptions);
+
+            var response = await SecurePassthroughAsync<DeviceGetLedInfoReponse>(jsonRequest, deviceKey.DeviceIp, protocol.Token, deviceKey.SessionCookie, protocol.Key, protocol.Iv);
+
+            response.Result.LedRule = TapoCrypto.Base64Decode(response.Result.LedRule);
+
+            return response.Result;
+        }
     }
 }

@@ -11,6 +11,7 @@ namespace TapoConnect
 
         Task<DeviceGetEnergyUsageResult> GetEnergyUsageAsync(TapoDeviceKey deviceKey);
         Task<DeviceGetInfoResult> GetDeviceInfoAsync(TapoDeviceKey deviceKey);
+        Task<DeviceGetLedInfoResult> GetLedInfoAsync(TapoDeviceKey deviceKey);
 
         Task SetPowerAsync(TapoDeviceKey deviceKey, bool on);
         Task SetBrightnessAsync(TapoDeviceKey deviceKey, int brightness);
